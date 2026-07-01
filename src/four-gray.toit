@@ -18,11 +18,21 @@ class EPaper4Grey extends EPaper:
   height := 0
   flags ::= FLAG-4-COLOR | FLAG-PARTIAL-UPDATES
 
+  /**
+  Creates a driver for e-paper displays with four gray levels.
+
+  The $reset and $busy pins are GPIO numbers. Passing a $gpio.Pin is deprecated;
+    provide the integer GPIO number instead.
+  */
+  // __TYPE-MIGRATION__ reset: gpio.Pin. Deprecated. Provide an integer instead.
+  // __TYPE-MIGRATION__ reset: int?
+  // __TYPE-MIGRATION__ busy: gpio.Pin. Deprecated. Provide an integer instead.
+  // __TYPE-MIGRATION__ busy: int?
   constructor device/spi.Device
       .width .height
-      --reset/gpio.Pin?=null
+      --reset/any=null
       --reset-active-high/bool=false
-      --busy/gpio.Pin?=null
+      --busy/any=null
       --busy-active-high/bool=false:
     super device
         --reset=reset

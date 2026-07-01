@@ -19,10 +19,20 @@ class Waveshare2Color75 extends EPaper:
   width := 0
   height := 0
 
+  /**
+  Creates a driver for the two-color Waveshare 640x384 7.5 inch e-paper display.
+
+  The $reset and $busy pins are GPIO numbers. Passing a $gpio.Pin is deprecated;
+    provide the integer GPIO number instead.
+  */
+  // __TYPE-MIGRATION__ reset: gpio.Pin. Deprecated. Provide an integer instead.
+  // __TYPE-MIGRATION__ reset: int?
+  // __TYPE-MIGRATION__ busy: gpio.Pin. Deprecated. Provide an integer instead.
+  // __TYPE-MIGRATION__ busy: int?
   constructor device/spi.Device
       .width/int .height/int
-      --reset/gpio.Pin?
-      --busy/gpio.Pin?:
+      --reset/any
+      --busy/any:
     super device --reset=reset --busy=busy
 
   initialize -> none:

@@ -185,12 +185,19 @@ class Waveshare2Color213D extends EPaper:
   /**
   If $four-gray-mode is true then the driver has four gray levels and
     does not support partial updates.
+
+  The $reset and $busy pins are GPIO numbers. Passing a $gpio.Pin is deprecated;
+    provide the integer GPIO number instead.
   */
+  // __TYPE-MIGRATION__ reset: gpio.Pin. Deprecated. Provide an integer instead.
+  // __TYPE-MIGRATION__ reset: int?
+  // __TYPE-MIGRATION__ busy: gpio.Pin. Deprecated. Provide an integer instead.
+  // __TYPE-MIGRATION__ busy: int?
   constructor device/spi.Device
       .width=104
       .height=212
-      --reset/gpio.Pin?
-      --busy/gpio.Pin?
+      --reset/any
+      --busy/any
       --four-gray-mode/bool=false
       --auto-reset/bool=true
       --auto-initialize/bool=true:

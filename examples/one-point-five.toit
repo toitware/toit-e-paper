@@ -5,7 +5,6 @@
 import e-paper.waveshare-2-color-1-54 show *
 
 import font
-import gpio
 import spi
 
 import e-paper.waveshare-2-color-1-54 show *
@@ -23,18 +22,15 @@ main:
   CLOCK ::= 22
   DIN ::= 21
   bus := spi.Bus
-    --mosi=gpio.Pin DIN
-    --clock=gpio.Pin CLOCK
+    --mosi=DIN
+    --clock=CLOCK
 
   device := bus.device
-    --cs=gpio.Pin CS
-    --dc=gpio.Pin DC
+    --cs=CS
+    --dc=DC
     --frequency=20_000_000
 
-  reset := gpio.Pin.out RESET
-  busy := gpio.Pin.in BUSY --pull-down
-
-  driver ::= Waveshare2Color154 device --reset=reset --busy=busy --no-auto-reset --no-auto-initialize
+  driver ::= Waveshare2Color154 device --reset=RESET --busy=BUSY --no-auto-reset --no-auto-initialize
   display := PixelDisplay.two-color --inverted driver
   driver.reset
   driver.initialize
