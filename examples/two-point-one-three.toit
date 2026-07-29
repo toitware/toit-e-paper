@@ -21,13 +21,13 @@ main:
   CLOCK ::= 22
   DIN ::= 21
   bus := spi.Bus
-    --mosi=DIN
-    --clock=CLOCK
+      --mosi=DIN
+      --clock=CLOCK
 
   device := bus.device
-    --cs=CS
-    --dc=DC
-    --frequency=20_000_000
+      --cs=CS
+      --dc=DC
+      --frequency=20_000_000
 
   two-color-example device RESET BUSY
 
