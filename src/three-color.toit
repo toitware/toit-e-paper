@@ -19,10 +19,20 @@ class EPaper3Color extends EPaper:
   // faster doing a partial vs a full update.
   flags ::= FLAG-3-COLOR | FLAG-PARTIAL-UPDATES
 
+  /**
+  Creates a driver for three-color e-paper displays.
+
+  The $reset and $busy pins are GPIO numbers. Passing a $gpio.Pin is deprecated;
+    provide the integer GPIO number instead.
+  */
+  // __TYPE-MIGRATION__ reset: gpio.Pin. Deprecated. Provide an integer instead.
+  // __TYPE-MIGRATION__ reset: int?
+  // __TYPE-MIGRATION__ busy: gpio.Pin. Deprecated. Provide an integer instead.
+  // __TYPE-MIGRATION__ busy: int?
   constructor device/spi.Device .width .height
-      --reset/gpio.Pin?
+      --reset/any
       --reset-active-high/bool=false
-      --busy/gpio.Pin?
+      --busy/any
       --busy-active-high/bool=false:
     super device
         --reset=reset

@@ -63,10 +63,17 @@ class Waveshare2Color154 extends EPaper:
     of the display.
   According to the documentation, the maxiumum SPI speed of the $device is
     20Mhz.
+
+  The $reset and $busy pins are GPIO numbers. Passing a $gpio.Pin is deprecated;
+    provide the integer GPIO number instead.
   */
+  // __TYPE-MIGRATION__ reset: gpio.Pin. Deprecated. Provide an integer instead.
+  // __TYPE-MIGRATION__ reset: int?
+  // __TYPE-MIGRATION__ busy: gpio.Pin. Deprecated. Provide an integer instead.
+  // __TYPE-MIGRATION__ busy: int?
   constructor device/spi.Device
-      --reset/gpio.Pin?
-      --busy/gpio.Pin?
+      --reset/any
+      --busy/any
       --partial-updates/bool=true
       --auto-reset/bool=true
       --auto-initialize/bool=true:

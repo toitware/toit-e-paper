@@ -181,27 +181,41 @@ abstract class EPaper extends AbstractDriver:
   busy_/gpio.Pin? := ?                // From screen to device, active = busy, not active = not busy.
   busy-active-high_/bool
 
+  // GPIO pins the driver created itself (from an integer argument) and must
+  // therefore close again. Empty when the caller passed a (deprecated) gpio.Pin.
+  created-pins_ /List := []
+
   cmd-buffer_/ByteArray ::= ByteArray 1
   buffer_/ByteArray
 
   constructor .device_
-      --reset/gpio.Pin?
+      --reset/any
       --reset-active-high/bool=false
-      --busy/gpio.Pin?
+      --busy/any
       --busy-active-high/bool=false:
 
-    reset_ = reset
     reset-active-high_ = reset-active-high
-    busy_ = busy
     busy-active-high_ = busy-active-high
 
     // Also used for sending large repeated arrays - speed vs mem tradeoff.
     buffer_ = ByteArray 128
 
-    if reset_:
+    if reset == null:
+      reset_ = null
+    else if reset is int:
+      reset_ = gpio.Pin reset --output
+      created-pins_.add reset_
+    else:
+      reset_ = reset as gpio.Pin
       reset_.configure --output
 
-    if busy_:
+    if busy == null:
+      busy_ = null
+    else if busy is int:
+      busy_ = gpio.Pin busy --input
+      created-pins_.add busy_
+    else:
+      busy_ = busy as gpio.Pin
       busy_.configure --input
 
   reset --ms/int=1 -> none:
@@ -329,6 +343,18 @@ abstract class EPaper extends AbstractDriver:
           transposed[x] = out ^ xor
         send-continued-array transposed
       row += width
+
+  /**
+  Closes the driver.
+
+  Closes any GPIO pins the driver created itself from integer arguments. Pins
+    that were passed in as (deprecated) $gpio.Pin objects are left untouched, as
+    the caller owns them.
+  */
+  close -> none:
+    super
+    created-pins_.do: it.close
+    created-pins_ = []
 
   abstract commit left/int top/int right/int bottom/int -> none
 

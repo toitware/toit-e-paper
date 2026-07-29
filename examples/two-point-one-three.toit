@@ -3,7 +3,6 @@
 // be found in the EXAMPLES_LICENSE file.
 
 import font
-import gpio
 import spi
 
 import e-paper.waveshare-gray-2-13d show *
@@ -22,24 +21,21 @@ main:
   CLOCK ::= 22
   DIN ::= 21
   bus := spi.Bus
-    --mosi=gpio.Pin DIN
-    --clock=gpio.Pin CLOCK
+    --mosi=DIN
+    --clock=CLOCK
 
   device := bus.device
-    --cs=gpio.Pin CS
-    --dc=gpio.Pin DC
+    --cs=CS
+    --dc=DC
     --frequency=20_000_000
 
-  reset := gpio.Pin.out RESET
-  busy := gpio.Pin.in BUSY --pull-down
-
-  two-color-example device reset busy
+  two-color-example device RESET BUSY
 
   sleep --ms=3000
 
-  four-gray-example device reset busy
+  four-gray-example device RESET BUSY
 
-two-color-example device reset/gpio.Pin busy/gpio.Pin -> none:
+two-color-example device reset/int busy/int -> none:
   driver ::= Waveshare2Color213D device 104 212 --reset=reset --busy=busy --no-auto-reset --no-auto-initialize
   display := PixelDisplay.two-color driver
   driver.reset
@@ -89,7 +85,11 @@ two-color-example device reset/gpio.Pin busy/gpio.Pin -> none:
 
   print "5% update $duration"
 
-four-gray-example device reset/gpio.Pin busy/gpio.Pin -> none:
+  // Close the driver so it releases the reset/busy GPIO pins it created from the
+  // integer arguments. Otherwise the four-gray example can't reuse the same pins.
+  driver.close
+
+four-gray-example device reset/int busy/int -> none:
   driver ::= Waveshare2Color213D device 104 212
       --four-gray-mode
       --reset=reset
