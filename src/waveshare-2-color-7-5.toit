@@ -80,6 +80,6 @@ class Waveshare2Color75 extends EPaper:
         send_ 1 out
     */
 
-  refresh left/int top/int right/int bottom/int ->none:
+  commit left/int top/int right/int bottom/int -> none:
     send DISPLAY-REFRESH_
     wait-for-busy
