@@ -81,5 +81,7 @@ class Waveshare2Color75 extends EPaper:
     */
 
   commit left/int top/int right/int bottom/int -> none:
+    // Without a change the display is still up to date.
+    if left == right: return
     send DISPLAY-REFRESH_
     wait-for-busy

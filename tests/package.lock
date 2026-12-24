@@ -1,0 +1,18 @@
+sdk: ^2.0.0-alpha.196
+prefixes:
+  e-paper: toit-e-paper
+packages:
+  github.com/toitware/toit-pixel-display-2:
+    hash: 59a4be9f0e6aa2321c6a032da44776f59af364b5
+    prefixes:
+      png-tools: github.com/toitware/toit-png-tools-1
+    url: github.com/toitware/toit-pixel-display
+    version: 2.11.0
+  github.com/toitware/toit-png-tools-1:
+    hash: ee472ac9d4333a138206f9d3a817d3c5432d6f87
+    url: github.com/toitware/toit-png-tools
+    version: 1.0.0
+  toit-e-paper:
+    path: ..
+    prefixes:
+      pixel_display: github.com/toitware/toit-pixel-display-2

@@ -66,6 +66,8 @@ class EPaper4Grey extends EPaper:
     send DATA-STOP_
 
   commit left/int top/int right/int bottom/int -> none:
+    // Without a change the display is still up to date.
+    if left == right: return
     // Refresh.
     sleep --ms=1
     wait-for-busy
