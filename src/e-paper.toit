@@ -313,17 +313,21 @@ abstract class EPaper extends AbstractDriver:
     io.BIG-ENDIAN.put-uint16 buffer_ 6 h
     send-array command buffer_ --to=8
 
-  wait-for-busy:
+  /**
+  Waits until the display isn't busy anymore, for at most $timeout-ms.
+  Without a busy pin always waits for $timeout-ms.
+  */
+  wait-for-busy --timeout-ms/int=5_000:
     if busy_:
       value := busy-active-high_ ? 0 : 1
       e := catch:
-        with-timeout --ms=5_000:
+        with-timeout --ms=timeout-ms:
           busy_.wait-for value
       if e:
         print "E-paper display timed out waiting for busy pin, which is now $busy_.get"
         throw e  // Rethrow.
     else:
-      sleep --ms=5_000
+      sleep --ms=timeout-ms
 
   // Writes part of the canvas to the device.  The canvas is arranged as
   // height/8 strips of width bytes, where each byte represents 8 vertically

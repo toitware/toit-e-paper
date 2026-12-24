@@ -12,6 +12,8 @@ import pixel-display show *
 import .e-paper
 
 class EPaper3Color extends EPaper:
+  static REFRESH-TIMEOUT-MS_ ::= 30_000
+
   width := 0
   height := 0
   // In software terms these displays support partial update, ie you don't have
@@ -65,10 +67,13 @@ class EPaper3Color extends EPaper:
     dump_ 0 red w (bottom - top)
     send DATA-STOP_
 
-  refresh refresh-left refresh-top refresh-right refresh-bottom:
+  commit left/int top/int right/int bottom/int -> none:
+    // Without a change the display is still up to date.
+    if left == right: return
     // Refresh.
     sleep --ms=1
     wait-for-busy
     // No support for partial refresh on three-color devices.
     send DISPLAY-REFRESH_
-    wait-for-busy
+    // Moving the red particles takes about 15 seconds, and longer when it's cold.
+    wait-for-busy --timeout-ms=REFRESH-TIMEOUT-MS_

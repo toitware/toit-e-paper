@@ -65,7 +65,9 @@ class EPaper4Grey extends EPaper:
     dump_ 0 red w (bottom - top)
     send DATA-STOP_
 
-  refresh refresh-left refresh-top refresh-right refresh-bottom:
+  commit left/int top/int right/int bottom/int -> none:
+    // Without a change the display is still up to date.
+    if left == right: return
     // Refresh.
     sleep --ms=1
     wait-for-busy
